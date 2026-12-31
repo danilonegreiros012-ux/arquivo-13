@@ -1,7 +1,7 @@
 
 extends Control
 
-var caso = Caso001
+const DADOS_CASO = preload("res://caso_001.gd")
 var painel: VBoxContainer
 
 func _ready():
@@ -22,19 +22,19 @@ func criar_interface():
 
     adicionar_titulo("PAINEL DE INVESTIGAÇÃO")
     adicionar_texto("CASO 001 — O ÚLTIMO REGISTRO")
-    adicionar_texto("LOCAL: " + Caso001.LOCAL)
+    adicionar_texto("LOCAL: " + DADOS_CASO.LOCAL)
     
     adicionar_divisor()
     adicionar_titulo("SUSPEITOS")
 
-    for suspeito in Caso001.SUSPEITOS:
+    for suspeito in DADOS_CASO.SUSPEITOS:
         var texto = suspeito["nome"] + " — " + suspeito["cargo"]
         adicionar_texto(texto)
 
     adicionar_divisor()
     adicionar_titulo("PISTAS ENCONTRADAS")
 
-    for pista in Caso001.PISTAS:
+    for pista in DADOS_CASO.PISTAS:
         adicionar_texto("• " + pista["nome"])
 
     adicionar_divisor()
