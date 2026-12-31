@@ -46,6 +46,13 @@ func criar_interface():
     aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     painel.add_child(aviso)
 
+    adicionar_divisor()
+    adicionar_titulo("CONTINUE A INVESTIGAÇÃO")
+
+    criar_botao_navegacao("INTERROGAR SUSPEITOS", "res://interrogatorio.tscn")
+    criar_botao_navegacao("VER EVIDÊNCIAS", "res://evidencias.tscn")
+    criar_botao_navegacao("TOMAR DECISÕES", "res://decisoes.tscn")
+
 func adicionar_titulo(texto):
     var label = Label.new()
     label.text = texto
@@ -65,3 +72,14 @@ func adicionar_texto(texto):
 func adicionar_divisor():
     var divisor = HSeparator.new()
     painel.add_child(divisor)
+func criar_botao_navegacao(texto, caminho):
+    var botao = Button.new()
+    botao.text = texto
+    botao.custom_minimum_size = Vector2(350, 50)
+    botao.pressed.connect(func():
+        if ResourceLoader.exists(caminho):
+            get_tree().change_scene_to_file(caminho)
+        else:
+            push_warning("Cena não encontrada: " + caminho)
+    )
+    painel.add_child(botao)
