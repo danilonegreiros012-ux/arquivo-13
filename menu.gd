@@ -1,5 +1,4 @@
 
-
 extends Control
 
 const VINHO = Color("#8f1d2c")
@@ -15,12 +14,6 @@ func criar_menu():
     fundo.color = FUNDO
     fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(fundo)
-
-    var linha = ColorRect.new()
-    linha.color = VINHO
-    linha.size = Vector2(5, 180)
-    linha.position = Vector2(35, 120)
-    add_child(linha)
 
     var layout = VBoxContainer.new()
     layout.set_anchors_preset(Control.PRESET_CENTER)
@@ -50,8 +43,7 @@ func criar_menu():
     subtitulo.add_theme_color_override("font_color", TEXTO)
     layout.add_child(subtitulo)
 
-    var separador = HSeparator.new()
-    layout.add_child(separador)
+    layout.add_child(HSeparator.new())
 
     criar_botao(layout, "INICIAR INVESTIGAÇÃO", iniciar)
     criar_botao(layout, "CONTINUAR", continuar)
@@ -60,7 +52,6 @@ func criar_menu():
     var rodape = Label.new()
     rodape.text = "CLASSIFICAÇÃO: CONFIDENCIAL"
     rodape.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    rodape.add_theme_font_size_override("font_size", 11)
     rodape.add_theme_color_override("font_color", DOURADO)
     layout.add_child(rodape)
 
@@ -76,7 +67,7 @@ func criar_botao(pai, texto, acao):
     pai.add_child(botao)
 
 func iniciar():
-    print("Iniciando Caso 001")
+    get_tree().change_scene_to_file("res://investigacao.tscn")
 
 func continuar():
     print("Verificando investigação salva")
