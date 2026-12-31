@@ -1,3 +1,4 @@
+
 config_version=5
 
 [application]
@@ -5,7 +6,13 @@ config_version=5
 config/name="ARQUIVO 13"
 run/main_scene="res://main.tscn"
 
+[autoload]
+
+Salvamento="*res://salvamento.gd"
+Audio="*res://audio.gd"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
